@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visite d’AFE Informal OS</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600..800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* VOICE: sobre et institutionnel, la marque de l'ERP lui-même
+   IDEA: une visite guidée, comme un classeur de démonstration remis en réunion
+   PICTURE: les vrais écrans de l'ERP, grands, un par vue
+   COLOUR and TYPE: vert nuit #14211E, papier #F5F3EC, cire #E2A82E ; Bricolage Grotesque + Figtree (typographie de l'ERP)
+   LAYOUT: onglets par public, carrousel natif d'écrans, contact en pied */
+:root{color-scheme:light dark;--bg:light-dark(#F5F3EC,#101A18);--ink:light-dark(#14211E,#EEF2EF);--soft:light-dark(#4A5753,#B9CCC5);--line:light-dark(#DCD6C6,#2A3B37);--wax:#E2A82E;--deep:#14211E}
+:root{--card:light-dark(#FFFFFF,#182623)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Figtree',Arial,sans-serif;overflow-x:clip}
+.top{background:var(--deep);color:#F5F3EC;padding:clamp(28px,4vw,56px) max(5vw,16px) 0}
+.brand{display:flex;align-items:center;gap:12px;color:var(--wax);font-weight:700}
+.brand b{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#1E2F2B;color:var(--wax);font-family:'Bricolage Grotesque',Georgia,serif}
+h1{font-family:'Bricolage Grotesque',Georgia,serif;font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:18px 0 10px;text-wrap:balance;max-width:900px}
+.lead{color:#BFD3CC;max-width:760px;margin:0 0 22px;font-size:17px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tabs button{font:600 16px 'Figtree',Arial,sans-serif;min-height:44px;padding:10px 18px;border:0;border-radius:12px 12px 0 0;background:#1E2F2B;color:#D7E3DE;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs button:focus-visible,.nav button:focus-visible{outline:3px solid var(--wax);outline-offset:2px}
+main{padding:clamp(20px,3vw,40px) max(5vw,16px);max-width:1340px;margin:0 auto}
+.intro{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.intro h2{font-family:'Bricolage Grotesque',Georgia,serif;font-size:clamp(24px,3vw,34px);line-height:1.1;margin:0;text-wrap:balance}
+.intro p{margin:6px 0 0;color:var(--soft);max-width:720px}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:24px;align-items:start}
+.shot{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(20,33,30,.14)}
+.shot img{display:block;width:100%;height:auto}
+.shot.phone{max-width:340px;margin-inline:auto}
+.cap h3{font-family:'Bricolage Grotesque',Georgia,serif;font-size:24px;line-height:1.15;margin:4px 0 8px}
+.cap p{margin:0 0 10px;color:var(--soft)}
+.cap ul{margin:0;padding-left:20px;color:var(--soft)}
+.cap li{margin-bottom:6px}
+.count{font-weight:700;color:#8A5D0B}
+:root[data-theme=dark] .count{color:var(--wax)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .count{color:var(--wax)}}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--wax)}
+.foot{background:var(--deep);color:#D7E3DE;padding:clamp(28px,4vw,48px) max(5vw,16px);margin-top:20px}
+.foot .row{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:28px 56px;align-items:end;justify-content:space-between}
+.foot h2{font-family:'Bricolage Grotesque',Georgia,serif;color:#F5F3EC;font-size:clamp(24px,3vw,34px);margin:0 0 6px}
+.foot a{color:var(--wax)}
+.contact{display:grid;gap:4px;font-size:17px}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+@media(max-width:860px){.slide{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){.track{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><b>AFE</b> AFE Informal OS · African Financial Ecosystem</div>
+<h1>Visite guidée de l’ERP des marchés</h1>
+<p class="lead">Les vrais écrans de l’ERP, tels que les voient le Trésor, la commune, le commerçant, la banque et l’assureur. Données de démonstration.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</header>
+<main>
+<div class="intro"><div><h2 id="ttl"></h2><p id="sub"></p></div><div class="nav"><button type="button" id="prev" aria-label="Écran précédent">←</button><button type="button" id="next" aria-label="Écran suivant">→</button></div></div>
+<div class="track" id="track" tabindex="0" aria-label="Écrans de l’ERP"></div>
+<div class="dots" id="dots"></div>
+<p class="note">Captures de l’ERP avec des données fictives de démonstration. Les paiements au QR sont en simulation tant qu’aucun opérateur n’est raccordé.</p>
+</main>
+<footer class="foot"><div class="row">
+<div><h2>Voir l’ERP en direct</h2><p style="margin:0;max-width:560px">Une démonstration en direct, sur l’ERP lui-même, est organisée sur demande.</p></div>
+<div class="contact"><strong style="color:#F5F3EC">Idrissa Mbacké DIATTA · fondateur et propriétaire de l’ERP</strong><span>+221 78 490 34 76 · +221 76 481 23 44</span><span><a href="mailto:mbackeidrissa95@gmail.com">mbackeidrissa95@gmail.com</a> (mbackeidrissa95@gmail.com)</span></div>
+</div></footer>
+<script>
+{
+const T=[
+{k:"tresor",t:"Trésor & État",h:"Une comptabilité publique conforme et concordante",s:"Cadre UEMOA des collectivités, ordonnateur et comptable séparés, livres distincts de ceux des commerçants.",v:[
+{img:"ca",h:"Compte administratif",p:"Recettes et dépenses par article de la nomenclature des collectivités (chapitre 71, article 7110 « droits de place »).",l:["Fonctionnement et investissement","Titres émis, recouvrés, restes à recouvrer","Imprimable pour le conseil"]},
+{img:"cg",h:"Compte de gestion et concordance",p:"Le compte du receveur est rapproché automatiquement du compte administratif.",l:["Écart expliqué : versements en attente, encaisse de la régie","Titres et mandats égaux des deux côtés","Balance de l’exercice"]},
+{img:"sup",h:"Supervision des communes",p:"La vue des services de l’État, en lecture seule.",l:["Communes comparées","Rapport Excel pour l’État","Données ouvertes anonymes"]}]},
+{k:"communes",t:"Municipalités",h:"Plus de recettes, un pilotage au jour près",s:"Chaque stand payé ou non, la régie, le budget voté et exécuté.",v:[
+{img:"dash",h:"Tableau de bord des marchés",p:"Ce qui est dû, payé et manquant, chaque jour.",l:["Stands payés et impayés","Manque à gagner chiffré","Encaissements par canal sur 30 jours"]},
+{img:"regie",h:"Régie de recettes",p:"Encaisse, plafond et versements au receveur, commune par commune.",l:["Bordereaux numérotés","Prise en charge par le receveur","Exécution de la prévision"]},
+{img:"pieces",h:"Titres de recette et mandats",p:"Le maire émet, le receveur recouvre ou paie.",l:["Mandat refusé au-delà des crédits","Annulation et rejet tracés"]},
+{img:"pilote",h:"Rapport de pilote",p:"Comparaison avant / après, calculée par l’ERP.",l:["Recouvrement, recettes par jour, part digitale","Indicateurs d’inclusion, dont les femmes"]}]},
+{k:"commercants",t:"Commerçants",h:"Payer simplement, tenir ses comptes",s:"QR sur l’étal, USSD sans smartphone, mini-ERP et comptabilité SYSCOHADA.",v:[
+{img:"pay",phone:true,h:"Paiement au QR du stand",p:"Droit de place et achats des clients, avec Wave, Orange Money ou Free Money.",l:["Page en français et en wolof","Quittance numérotée"]},
+{img:"canaux",h:"USSD sans smartphone",p:"Solde, score, assurance et code de paiement depuis un téléphone simple.",l:["Menu court","SMS : SOLDE, SCORE, ASSURANCE, QR"]},
+{img:"erp",h:"Mini-ERP",p:"Ventes, stock, dépenses : la comptabilité se construit seule.",l:["Compte de résultat et bilan SYSCOHADA","Conseils chiffrés en francs CFA"]},
+{img:"attest",h:"Attestation d’activité",p:"Une preuve d’activité imprimable, vérifiable par la banque.",l:["Code d’authenticité","Droits payés, ventes, note AFE"]}]},
+{k:"banques",t:"Banques & IMF",h:"Un score sur flux réels, des dossiers consentis",s:"Régularité 35 points, activité 30, ancienneté 20, paiements digitaux 15 ; notes de A à E.",v:[
+{img:"credit",h:"Crédit et scoring",p:"La vue du partenaire financier : seuls les commerçants qui ont donné leur accord.",l:["Répartition par note","Plafond indicatif par dossier"]},
+{img:"passeport_banque",h:"Passeport économique",p:"Le détail du score, sans pièce d’identité ni détail comptable.",l:["Critère par critère","Chiffre d’affaires et marge sur 30 jours"]}]},
+{k:"assureurs",t:"Assureurs",h:"Une micro-assurance collectée avec le droit de place",s:"Prime de 50 F par jour, plafond de 1 000 000 F, carence de 30 jours : paramètres proposés, fixés avec l’assureur.",v:[
+{img:"assurance",h:"Contrats et sinistres",p:"Contrats, primes encaissées, montant à reverser, sinistres déclarés par marché.",l:["Couverture vérifiée automatiquement","Reversement à l’assureur tracé"]},
+{img:"dossier",h:"Dossier de sinistre",p:"Les preuves datées d’avant le sinistre, réunies en un dossier.",l:["Primes et droits payés sur 90 jours","Stock de la veille, contrat, indemnité"]}]},
+{k:"investisseurs",t:"Investisseurs",h:"Un modèle mesuré sur l’activité réelle",s:"Commission sur les recettes, abonnement au mini-ERP, dossiers de crédit, commission d’assurance.",v:[
+{img:"business",h:"Seuil de rentabilité par commune",p:"Calculé par l’ERP à partir d’hypothèses de prix modifiables.",l:["122 commerçants par commune au revenu de la démo","96 à l’adoption visée"]}]}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id), track=$("track");
+let cur=0;
+function show(i){
+  cur=i; const a=T[i];
+  [...$("tabs").children].forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+  $("ttl").textContent=a.h; $("sub").textContent=a.s;
+  track.innerHTML=a.v.map((v,j)=>`<article class="slide"><div class="shot${v.phone?" phone":""}"><img src="img/${v.img}.jpg" alt="${esc(v.h)} : ${esc(v.p)}" loading="lazy"></div><div class="cap"><span class="count">${j+1} / ${a.v.length}</span><h3>${esc(v.h)}</h3><p>${esc(v.p)}</p><ul>${v.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("");
+  track.scrollLeft=0; dots();
+  try{history.replaceState(null,"","#"+a.k)}catch(e){}
+}
+function idx(){return Math.round(track.scrollLeft/Math.max(track.clientWidth,1))}
+function dots(){const n=T[cur].v.length,k=idx();$("dots").innerHTML=Array.from({length:n},(_,j)=>`<i class="${j===k?"on":""}"></i>`).join("");}
+function go(d){const s=track.children,k=Math.min(Math.max(idx()+d,0),s.length-1);s[k].scrollIntoView({block:"nearest",inline:"start"});}
+$("tabs").innerHTML=T.map((a,i)=>`<button type="button" role="tab" id="tab-${a.k}">${esc(a.t)}</button>`).join("");
+[...$("tabs").children].forEach((b,i)=>b.addEventListener("click",()=>show(i)));
+$("prev").addEventListener("click",()=>go(-1)); $("next").addEventListener("click",()=>go(1));
+track.addEventListener("scroll",()=>{clearTimeout(track._t);track._t=setTimeout(dots,80)});
+track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+const start=T.findIndex(a=>"#"+a.k===location.hash); show(start<0?0:start);
+window.addEventListener("hashchange",()=>{const k=T.findIndex(a=>"#"+a.k===location.hash);if(k>=0&&k!==cur)show(k)});
+}
+</script>
+</body>
+</html>
